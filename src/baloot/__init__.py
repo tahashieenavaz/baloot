@@ -2,34 +2,42 @@ from importlib.metadata import version
 
 __version__ = version("baloot")
 
-from .device_management import acceleration_device
 from .parameters import parameter_count
+
+from .device_management import acceleration_device
+
 from .file_management import render_template
 from .file_management import funnel
+
 from .reproducibility import seed_python
 from .reproducibility import seed_torch
 from .reproducibility import seed_numpy
 from .reproducibility import seed_everything, seed, set_seed
+
 from .triangular import cot
 from .triangular import arccot
 from .triangular import coth
 from .triangular import arccoth
 from .triangular import haversin, haversine
 from .triangular import hacoversin, hacoversine
+
 from .reinforcement_learning import soft_update
 from .reinforcement_learning import soft_update_all
 from .reinforcement_learning import hard_update
 from .reinforcement_learning import hard_update_all
+
 from .tensors import shuffle
 from .tensors import antidiagonal
 from .tensors import trace
 from .tensors import k_smallest
 from .tensors import sinkhorn
 from .tensors import k_largest
+
 from .statistical import kurtosis
 from .statistical import excess_kurtosis
 from .statistical import statistical_moment
 from .statistical import skewness
+
 from .benchmark import benchmark_training
 
 
