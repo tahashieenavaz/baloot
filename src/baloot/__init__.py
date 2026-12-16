@@ -14,12 +14,12 @@ from .reproducibility import seed_torch
 from .reproducibility import seed_numpy
 from .reproducibility import seed_everything, seed, set_seed
 
-from .triangular import cot
-from .triangular import arccot
-from .triangular import coth
-from .triangular import arccoth
-from .triangular import haversin, haversine
-from .triangular import hacoversin, hacoversine
+from .trig import cot
+from .trig import arccot
+from .trig import coth
+from .trig import arccoth
+from .trig import haversin, haversine
+from .trig import hacoversin, hacoversine
 
 from .reinforcement_learning import soft_update
 from .reinforcement_learning import soft_update_all
