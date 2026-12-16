@@ -41,6 +41,7 @@ from .statistics import skewness
 from .benchmark import benchmark_training
 
 from .schedule import linear_schedule
+from .schedule import cosine_schedule
 
 
 def __getattr__(name: str):
