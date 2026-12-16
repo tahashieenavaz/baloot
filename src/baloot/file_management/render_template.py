@@ -1,27 +1,15 @@
-from typing import Any
-from string import Template
+import re
 from pathlib import Path
-from typing import Any
 
 
-def _render_template(*, template: str, target: str, **replacements: Any) -> None:
-    raw_content = Path(template).read_text(encoding="utf-8")
-    tpl = Template(raw_content)
-    final_content = tpl.safe_substitute(replacements)
-    Path(target).write_text(final_content, encoding="utf-8")
-
-
-def render_template(*, template: str, target: str, **replacements: Any) -> bool:
+def render_template(*, template: str, target: str, **replacements: object) -> bool:
     try:
-        with open(template, "r", encoding="utf-8") as f:
-            content = f.read()
+        content = Path(template).read_text(encoding="utf-8")
 
-        for key, value in replacements.items():
-            content = content.replace(f"%{key}%", str(value))
+        pattern = re.compile(r"%(" + "|".join(map(re.escape, replacements)) + r")%")
+        content = pattern.sub(lambda m: str(replacements[m.group(1)]), content)
 
-        with open(target, "w", encoding="utf-8") as f:
-            f.write(content)
-
+        Path(target).write_text(content, encoding="utf-8")
         return True
     except OSError:
         return False
