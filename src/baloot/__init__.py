@@ -33,10 +33,10 @@ from .tensors import k_smallest
 from .tensors import sinkhorn
 from .tensors import k_largest
 
-from .statistical import kurtosis
-from .statistical import excess_kurtosis
-from .statistical import statistical_moment
-from .statistical import skewness
+from .statistics import kurtosis
+from .statistics import excess_kurtosis
+from .statistics import statistical_moment
+from .statistics import skewness
 
 from .benchmark import benchmark_training
 
