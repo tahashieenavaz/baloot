@@ -1,7 +1,7 @@
 import torch
 
 
-def logit_kl(adam_logits: torch.Tensor, eve_logits: torch.Tensor):
+def symmetrical_logit_kl(adam_logits: torch.Tensor, eve_logits: torch.Tensor):
     a = torch.nn.functional.kl_div(
         torch.log_softmax(adam_logits, dim=-1),
         torch.softmax(eve_logits, dim=-1),
